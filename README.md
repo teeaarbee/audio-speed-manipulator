@@ -1,28 +1,17 @@
 # Audio Speed Manipulator
 
-A web app to precisely control and adjust audio playback speed.
+A single page web app for speeding up or slowing down an audio file in the browser. Load any audio file, pick a speed between 0.5x and 2x (in 0.1 steps), preview it, see the new duration, and download the result as a WAV file. Nothing is uploaded; the processing happens with the Web Audio API on your machine.
 
-## What it does
+The export resamples the audio with linear interpolation, so the pitch moves with the speed (faster sounds higher, like a tape). The in-browser preview uses the audio element's playback rate, which most browsers play with pitch correction, so the preview and the exported file can sound slightly different.
 
-- Upload audio files and adjust playback speed
-- Fine-grained speed control (0.5x to 3x and beyond)
-- Preview changes in real-time before exporting
-- Download the modified audio file
-
-## Tech Stack
-
-- **TypeScript** — Application logic
-- **Web Audio API** — Speed manipulation and playback
-
-## Getting Started
+## Running locally
 
 ```bash
-git clone https://github.com/teeaarbee/audio-speed-manipulator.git
-cd audio-speed-manipulator
 npm install
-npm run dev
+npm run dev       # http://localhost:3000
+npm run build     # static export in out/
 ```
 
-## Author
+Built with Next.js 13 (static export), TypeScript, Tailwind CSS and shadcn/ui. The whole app is in `app/page.tsx`.
 
-Built by [@teeaarbee](https://github.com/teeaarbee)
+Status: small utility from January 2025, not maintained.
